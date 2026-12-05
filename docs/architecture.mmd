@@ -1,0 +1,32 @@
+
+flowchart TD
+    A["User Query"] --> B["Complexity Estimator"]
+
+    B --> C{"Complexity Level"}
+
+    C -->|"LOW"| D["FAST_PATH"]
+    C -->|"MEDIUM"| E["KNOWLEDGE_PATH"]
+    C -->|"HIGH"| F["REASONING_PATH"]
+
+    D --> G["Fast LLM - GPT OSS 20B"]
+    E --> H["Keyword Knowledge Retrieval"]
+    H --> I["Context-Aware LLM - GPT OSS 20B"]
+    F --> J["Advanced LLM - GPT OSS 120B"]
+
+    G --> K["Confidence Verifier"]
+    I --> K
+    J --> K
+
+    K --> L{"Confidence Threshold Passed?"}
+
+    L -->|"YES"| M["Final Answer"]
+    L -->|"NO"| N["Automatic Escalation"]
+
+    N --> O["Advanced Reasoning Retry"]
+    O --> P["Post-Escalation Verification"]
+
+    P --> M
+
+    M --> Q["Metrics Tracker"]
+    Q --> R["FastAPI Response"]
+    R --> S["Streamlit Dashboard"]
