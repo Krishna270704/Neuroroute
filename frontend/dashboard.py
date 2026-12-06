@@ -27,7 +27,7 @@ to balance response quality, latency, and estimated computational cost.
 
 st.divider()
 
-API_URL = "http://127.0.0.1:8000/run"
+API_URL = "https://neuroroute-api-3bhb.onrender.com/run"
 
 # ---------------- QUERY INPUT ----------------
 
